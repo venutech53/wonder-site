@@ -1,4 +1,4 @@
-import { booking, hotDeskSeatTypes, packageTiers, spaces, tierPrice } from "@/lib/content";
+import { booking, hotDeskSeatTypes, spaces, tierPrice, tiersFor } from "@/lib/content";
 import {
   bookingKey,
   customerError,
@@ -30,7 +30,7 @@ const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "obj
 function invalidItemIndex(cart: CartItem[]) {
   return cart.findIndex((item) => {
     if (!isObject(item) || !spaces.items.some((s) => s.key === item.spaceKey)) return true;
-    if (!packageTiers.some((t) => t.value === item.tier)) return true;
+    if (!tiersFor(item.spaceKey as string).some((t) => t.value === item.tier)) return true;
     if (item.spaceKey === "hot-desks") {
       const seatType = hotDeskSeatTypes.find((t) => t.value === item.seatTypeKey);
       if (!seatType || !Number.isInteger(item.seats) || item.seats! < 1 || item.seats! > seatType.maxSeats) return true;

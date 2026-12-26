@@ -56,8 +56,10 @@ assert.equal(day["solo-pods"], undefined); // not configured in Venu
 
 assert.equal(labelToMinutes("12:00 PM"), 720);
 assert.equal(labelToMinutes("8:00 AM"), 480);
-assert.equal(maxMomentHours("6:00 PM"), 1); // closes 7 PM
-assert.equal(maxMomentHours("9:00 AM"), 10);
+assert.equal(maxMomentHours("5:30 PM"), 1); // closes 6:30 PM
+assert.equal(maxMomentHours("5:00 PM"), 1);
+assert.equal(maxMomentHours("8:30 AM"), 10);
+assert.equal(labelToMinutes("8:30 AM"), 510);
 
 assert.equal(isBookableDate("2026-10-26", "2026-09-16"), true); // Monday
 assert.equal(isBookableDate("2026-10-25", "2026-09-16"), false); // Sunday

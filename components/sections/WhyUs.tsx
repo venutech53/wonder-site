@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { Leaf, Users, MapPin, RefreshCw, type LucideIcon } from "lucide-react";
+import { Leaf, Coffee, CalendarDays, MapPin, type LucideIcon } from "lucide-react";
 import { whyUs } from "@/lib/content";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ImageSlider } from "@/components/ui/ImageSlider";
@@ -10,9 +10,9 @@ import { Reveal } from "@/components/ui/Reveal";
 
 const icons: Record<string, LucideIcon> = {
   leaf: Leaf,
-  users: Users,
+  coffee: Coffee,
+  calendar: CalendarDays,
   "map-pin": MapPin,
-  "refresh-cw": RefreshCw,
 };
 
 export function WhyUs() {
