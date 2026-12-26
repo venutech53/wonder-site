@@ -10,11 +10,10 @@ import { paperTexture } from "@/lib/texture";
 
 type SpaceItem = (typeof spaces.items)[number];
 
-function SpaceDetails({ item, footnote }: { item: SpaceItem; footnote?: string }) {
+function SpaceDetails({ item }: { item: SpaceItem }) {
   return (
     <div className="flex flex-col gap-8 motion-safe:animate-[space-in_450ms_cubic-bezier(0.16,1,0.3,1)]">
       <div className="flex flex-col gap-3">
-        <p className="text-sm font-medium text-olive lg:hidden">{item.nav}</p>
         <h2 className="text-base font-bold uppercase tracking-wide text-ink">
           {item.heading}
         </h2>
@@ -37,7 +36,6 @@ function SpaceDetails({ item, footnote }: { item: SpaceItem; footnote?: string }
         <Button href={`/book?space=${item.key}`} className="shrink-0">
           Book Now
         </Button>
-        {footnote && <p className="max-w-[30ch] text-[13px] leading-snug text-muted 2xl:text-sm">{footnote}</p>}
       </div>
     </div>
   );
@@ -82,6 +80,7 @@ export function SpacesSection() {
             <h1 className="mt-3 text-[40px] font-normal leading-[1.15] text-ink">
               {spaces.heading}
             </h1>
+            <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-muted">{spaces.intro}</p>
           </div>
 
           <div className="hidden lg:sticky lg:top-[106px] lg:flex lg:h-[calc(100dvh-106px)] lg:flex-col lg:overflow-y-auto lg:pt-2 lg:pb-10 lg:[scrollbar-width:none]">
@@ -90,6 +89,7 @@ export function SpacesSection() {
               <h1 className="mt-3 text-[40px] font-normal leading-[1.1] text-ink xl:text-[52px] 2xl:text-[68px]">
                 {spaces.heading}
               </h1>
+              <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-muted">{spaces.intro}</p>
             </div>
 
             <ul className="mt-10 flex flex-col border-l border-ink/10 [@media(min-height:860px)]:mt-14">
@@ -115,7 +115,6 @@ export function SpacesSection() {
               <SpaceDetails
                 key={spaces.items[activeIndex].key}
                 item={spaces.items[activeIndex]}
-                footnote={spaces.footnote}
               />
             </div>
           </div>
