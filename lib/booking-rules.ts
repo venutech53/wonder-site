@@ -2,7 +2,7 @@
 // Kept import-free so `node scripts/booking-rules-check.mjs` can run it directly.
 
 export const VENU_TIMEZONE = "Asia/Colombo";
-export const CLOSING_HOUR = 19; // Wonder is open 9am–7pm: every booking must end by 7:00 PM
+export const CLOSING_MINUTES = 18 * 60 + 30; // Wonder is open 8:30am–6:30pm: every booking must end by 6:30 PM
 export const CLOSED_WEEKDAYS = [0]; // Sunday
 export const MAX_MOMENT_HOURS = 12;
 
@@ -11,6 +11,7 @@ export const VENU_SPACE_NAMES: Record<string, string> = {
   "hot-desks:six-seater": "Six Seater",
   "hot-desks:four-seater": "Four Seater",
   "hot-desks:window-seats": "Window Seats",
+  "hot-desks:wall-desk": "Wall Desk",
   "solo-pods": "Solo Pods",
   "board-room": "Board Room",
   "conversation-room": "Conversation Room",
@@ -18,9 +19,9 @@ export const VENU_SPACE_NAMES: Record<string, string> = {
 
 // Site tier → Venu package name on every bookable unit. "moment" is hourly (price_per_hour).
 export const PACKAGE_NAMES: Record<string, string> = {
-  "cycle-morning": "Cycle Morning", // 09:00–14:00
-  "cycle-evening": "Cycle Evening", // 14:00–19:00
-  sojourn: "Sojourn", // 09:00–19:00
+  "cycle-morning": "Cycle Morning", // 08:30–13:30
+  "cycle-evening": "Cycle Evening", // 13:30–18:30
+  sojourn: "Sojourn", // 08:30–18:30
 };
 
 export type TimeRange = [number, number]; // minutes since midnight, venue local time
@@ -65,7 +66,7 @@ export function labelToMinutes(label: string) {
 }
 
 export const maxMomentHours = (startLabel: string) =>
-  Math.max(0, Math.min(MAX_MOMENT_HOURS, Math.floor((CLOSING_HOUR * 60 - labelToMinutes(startLabel)) / 60)));
+  Math.max(0, Math.min(MAX_MOMENT_HOURS, Math.floor((CLOSING_MINUTES - labelToMinutes(startLabel)) / 60)));
 
 const overlaps = (a: TimeRange, b: TimeRange) => a[0] < b[1] && a[1] > b[0];
 
