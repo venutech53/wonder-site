@@ -10,6 +10,7 @@ import {
   poweredBy,
   spaces,
   tierPrice,
+  tiersFor,
 } from "@/lib/content";
 import {
   bookingKey,
@@ -141,7 +142,7 @@ export function BookingForm({ initialSpace }: BookingFormProps) {
   );
   const canConfirm = cart.length > 0 || currentValid;
 
-  const packageOptions = packageTiers.map((t) => {
+  const packageOptions = tiersFor(space).map((t) => {
     const free = freeFor(t.value);
     if (t.value === "moment") {
       // Hourly availability depends on start time + duration, shown inside the Moment panel instead.

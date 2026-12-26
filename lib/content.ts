@@ -7,9 +7,15 @@ export const poweredBy = {
 export const nav = [
   { label: "Spaces", href: "/spaces" },
   { label: "Why Wonder", href: "/#why-us" },
-  { label: "Location", href: "/#find-us" },
-  { label: "Contact", href: "/#find-us" },
+  { label: "Host in Wonder", href: "/host" },
 ];
+
+// Shared contact details (private hire enquiries, passes, tours).
+export const contact = {
+  email: "hello@wonder.lk",
+  whatsappDisplay: "+94 76 644 2821",
+  whatsappUrl: "https://wa.me/94766442821",
+};
 
 export const hero = {
   eyebrow: "Colombo 05 · Co-working",
@@ -29,67 +35,64 @@ export const scrollStatement = {
 export const spaces = {
   eyebrow: "Wonder · Colombo 05",
   heading: "Our Spaces",
-  footnote: "Every space is bookable by the hour, half day, or full day. Come find the setup that fits.",
+  intro:
+    "All spaces are air-conditioned, with power outlets under each desk and high-speed Wi-Fi throughout. Bookings start from one hour. Coffee & snacks are available at the bar.",
   items: [
     {
       key: "hot-desks",
       nav: "Hot Desks",
-      eyebrow: "01 · Hot Desks",
-      heading: "Come As You Are",
-      body: "Flexible, day-to-day seating with good light and good coffee. No fixed desk, no fixed hours, just a place to sit down and work.",
+      heading: "Hot Desks",
+      body: "Open-plan communal seating with four areas to choose from: the six-seater, the four-seater, the window seat and the wall desk. Settle in for as long as you need.",
       images: ["/images/hot-desks/hot-desks-1.jpg", "/images/hot-desks/hot-desks-2.jpg", "/images/hot-desks/hot-desks-3.jpg", "/images/hot-desks/hot-desks-4.jpg", "/images/hot-desks/hot-desks-5.jpg", "/images/hot-desks/hot-desks-6.jpg"],
       capacity: null, // seat count chosen per booking instead of a fixed capacity
-      amenities: [
-        "High-speed Wi-Fi throughout",
-        "Power at every seat",
-        "Unlimited filter coffee & tea",
-        "Lockers available on request",
-      ],
+      amenities: ["A seat for every mood", "Power at every seat", "Quiet workspace", "Communal seating"],
     },
     {
       key: "solo-pods",
       nav: "Solo Pods",
-      eyebrow: "02 · Solo Pods",
-      heading: "Room to Focus",
-      body: "A quiet, enclosed pod built for calls and deep work. Step in, close the door, and get the hour done.",
+      heading: "Solo Pods",
+      body: "An enclosed, soundproofed pod for one. Designed for calls, video meetings or an hour of uninterrupted work.",
       images: ["/images/offer-private.jpg"],
-      capacity: 1,
-      amenities: [
-        "Soundproofed for calls",
-        "Adjustable desk & lighting",
-        "Wi-Fi + HDMI connection",
-        "Seats 1",
-      ],
-    },
-    {
-      key: "board-room",
-      nav: "Board Room",
-      eyebrow: "03 · Board Room",
-      heading: "Space to Decide",
-      body: "A considered room for the conversations that matter, set with the same care as the rest of the house.",
-      images: ["/images/board-room/board-room-1.jpg", "/images/board-room/board-room-2.jpg"],
-      capacity: 8,
-      amenities: [
-        "Seats up to 8",
-        "4K display & video conferencing",
-        "Whiteboard wall",
-        "Still & sparkling water",
-      ],
+      capacity: 1, // two pods, one person each
+      amenities: ["Fully enclosed", "Soundproofed for calls"],
     },
     {
       key: "conversation-room",
       nav: "Conversation Room",
-      eyebrow: "04 · Conversation Room",
-      heading: "Space to Gather",
-      body: "A relaxed lounge setting for pitches, workshops, and client conversations that don't need a boardroom.",
+      heading: "Conversation Room",
+      body: "A private room with a sofa setting for four and a separate desk. Use it for meetings and interviews, or as a private office for the day.",
       images: ["/images/conversation-room/conversation-room-1.jpg"],
+      capacity: 5, // sofa for 4 + desk for 1
+      amenities: ["Private, with a door", "Sofa seating for 4", "Desk for 1", "Whiteboard"],
+    },
+    {
+      key: "board-room",
+      nav: "Boardroom",
+      heading: "Boardroom",
+      body: "A boardroom for up to 8, with an interactive smart board for video calls, presentations and brainstorming.",
+      images: ["/images/board-room/board-room-1.jpg", "/images/board-room/board-room-2.jpg"],
       capacity: 8,
-      amenities: [
-        "Seats up to 8",
-        "Lounge seating",
-        "Wi-Fi + display",
-        "Tea & coffee service",
-      ],
+      amenities: ["Interactive smart screen", "Privacy blinds", "HDMI / Bluetooth connection", "8 seats"],
+    },
+  ],
+};
+
+// Passes: shown on the Spaces page, booked by getting in touch (not online).
+export const passes = {
+  eyebrow: "Packages",
+  heading: "Passes for Regulars",
+  intro: "Working with us often? Our passes give you more time at Wonder for less.",
+  disclaimer: "Passes can't be booked online. Get in touch with us directly to book one.",
+  cta: "Get in Touch",
+  items: [
+    { name: "Pulse Pass", term: "10 hrs / week", price: 7000, body: "10 hours to use across one week, at your own pace." },
+    { name: "Drift Pass", term: "Weekly unlimited", price: 19500, body: "One week of full-time access. Includes 1 hr in the Solo Pods." },
+    { name: "Flex-12 Pass", term: "12 days / month", price: 38000, body: "12 days in a month, full-time access throughout. Includes 2 hrs in the Solo Pods." },
+    {
+      name: "Season Pass",
+      term: "Monthly unlimited",
+      price: 55500,
+      body: "One month of full-time access. Includes 4 hrs each in the Solo Pods, Conversation Room and Boardroom.",
     },
   ],
 };
@@ -97,23 +100,31 @@ export const spaces = {
 // Shared pricing tiers across every space. "Moment" is priced per hour (see
 // SPACE_PRICING.moment as a rate); "Cycle" (morning or evening slot) and "Sojourn"
 // are flat prices for their fixed blocks. Times must match the Venu packages
-// (see PACKAGE_NAMES in lib/booking-rules.ts).
+// (see PACKAGE_NAMES in lib/booking-rules.ts). Open 8:30am–6:30pm.
 export const packageTiers = [
   { value: "moment", label: "Moment — Hourly", short: "Moment", hours: 0 },
-  { value: "cycle-morning", label: "Cycle — Morning, 9am–2pm (5 hrs)", short: "Cycle · Morning", hours: 5 },
-  { value: "cycle-evening", label: "Cycle — Evening, 2pm–7pm (5 hrs)", short: "Cycle · Evening", hours: 5 },
-  { value: "sojourn", label: "Sojourn — Full-Day, 9am–7pm (10 hrs)", short: "Sojourn", hours: 10 },
+  { value: "cycle-morning", label: "Cycle — Morning, 8:30am–1:30pm (5 hrs)", short: "Cycle · Morning", hours: 5 },
+  { value: "cycle-evening", label: "Cycle — Evening, 1:30pm–6:30pm (5 hrs)", short: "Cycle · Evening", hours: 5 },
+  { value: "sojourn", label: "Sojourn — Full-Day, 8:30am–6:30pm (10 hrs)", short: "Sojourn", hours: 10 },
 ];
 
-// Placeholder pricing (LKR) per space. Hot Desks figures come from the rate
-// card; everything else is a placeholder until real pricing is set.
-// moment = per-hour rate, cycle/sojourn = flat price for that fixed block.
-export const SPACE_PRICING: Record<string, { moment: number; cycle: number; sojourn: number }> = {
-  "hot-desks": { moment: 500, cycle: 2000, sojourn: 3500 },
-  "solo-pods": { moment: 700, cycle: 2800, sojourn: 4800 },
-  "board-room": { moment: 1500, cycle: 6000, sojourn: 10000 },
-  "conversation-room": { moment: 1200, cycle: 4800, sojourn: 8000 },
+// Rates (LKR) per space, from the Wonder website copy (Dec 2026).
+// moment = per-hour rate, cycle/sojourn = flat price for that fixed block; null = not offered.
+export const SPACE_PRICING: Record<string, { moment: number; cycle: number | null; sojourn: number | null }> = {
+  "hot-desks": { moment: 800, cycle: 3000, sojourn: 4500 },
+  "solo-pods": { moment: 1200, cycle: null, sojourn: null }, // hourly only
+  "conversation-room": { moment: 2500, cycle: 8500, sojourn: 16500 },
+  "board-room": { moment: 4000, cycle: 14500, sojourn: 27500 },
 };
+
+// Packages a space can be booked with (Solo Pods are hourly only).
+export function tiersFor(spaceKey: string) {
+  const pricing = SPACE_PRICING[spaceKey];
+  if (!pricing) return [];
+  return packageTiers.filter((t) =>
+    t.value === "moment" ? true : t.value === "sojourn" ? pricing.sojourn !== null : pricing.cycle !== null
+  );
+}
 
 // Price of one unit (seat or room). The server sends the cart total as expected_total so
 // venu-admin prices that drift from these figures are rejected instead of silently charged.
@@ -121,8 +132,8 @@ export function tierPrice(spaceKey: string, tier: string, hours: number) {
   const pricing = SPACE_PRICING[spaceKey];
   if (!pricing) return 0;
   if (tier === "moment") return pricing.moment * hours;
-  if (tier === "cycle-morning" || tier === "cycle-evening") return pricing.cycle;
-  if (tier === "sojourn") return pricing.sojourn;
+  if (tier === "cycle-morning" || tier === "cycle-evening") return pricing.cycle ?? 0;
+  if (tier === "sojourn") return pricing.sojourn ?? 0;
   return 0;
 }
 
@@ -138,32 +149,35 @@ export const hotDeskSeatTypes = [
     wholeTable: false,
     images: ["/images/hot-desks/hot-desks-1.jpg", "/images/hot-desks/hot-desks-2.jpg", "/images/hot-desks/hot-desks-3.jpg"],
   },
+  // Seat count is a placeholder until confirmed by Wonder.
+  { value: "wall-desk", label: "Wall Desk", maxSeats: 3, wholeTable: false, images: ["/images/hot-desks/hot-desks-5.jpg"] },
 ];
 
 export const whyUs = {
-  eyebrow: "Why Choose Wonder",
-  heading: "Why Us?",
-  intro: "Growth happens naturally when the environment allows it. This is what we've built ours around.",
+  eyebrow: "Work in Wonder",
+  heading: "A tropical response to the modern office.",
+  intro:
+    "Wonder is a biophilic co-working café on Park Road, Colombo 05. Every detail, from the lighting to the air quality, is designed to help you think clearly and work well.",
   items: [
     {
       icon: "leaf",
-      title: "Calm by Design",
-      body: "A dependable, unhurried environment, every day.",
+      title: "Biophilic by Design",
+      body: "Plants, natural light, terracotta floors and clean air. A calm, cool room designed to help you focus.",
     },
     {
-      icon: "users",
-      title: "A Considered Community",
-      body: "A culture of focus, not performance.",
+      icon: "coffee",
+      title: "In-House Coffee Shop",
+      body: "Great coffee, snacks & more served all day.",
+    },
+    {
+      icon: "calendar",
+      title: "Adaptability & Flexibility",
+      body: "By the hour, day, week or month — flexible packages and spaces to suit your needs. Hot desks, solo pods, a conversation room and a boardroom for up to 8.",
     },
     {
       icon: "map-pin",
-      title: "Central, Easy to Reach",
-      body: "Park Road, Colombo 05 — close to where you already work.",
-    },
-    {
-      icon: "refresh-cw",
-      title: "Flexible, on Your Terms",
-      body: "Day passes to private offices, month to month.",
+      title: "Central Colombo 05",
+      body: "On Park Road, Colombo 05 — easy to reach and easy to fit into your day.",
     },
   ],
   slides: [
@@ -176,12 +190,25 @@ export const whyUs = {
   ],
 };
 
+// Founder's note, shown on the home page after Work in Wonder.
+export const founderNote = {
+  eyebrow: "Our Story",
+  heading: "Why I built Wonder",
+  paragraphs: [
+    "I've always found it hard to find the right place to work. The lighting, the noise, the scent of a room, even the wrong music could make it impossible for me to focus. When I found this space on Park Road, I set out to create the workspace I had always been looking for.",
+    "Wonder has been designed mindfully and intentionally around biophilic principles. My aim was simple: that anyone who comes here to work naturally settles into a calm, focused state. A regulated nervous system is the foundation of focus and good work, and biophilic design is built on that same understanding. So I paid attention to everything: the light, the air quality, the terracotta floors that keep the room cool, the playlist, and the cup of coffee you start your session with.",
+    "None of it followed a mood board. It came together slowly and organically, one piece at a time. Along the way, I was guided by two people: Geoffrey Bawa, the father of tropical modernism, and Robert Propst, who invented the open-plan office and spent his life regretting what it became. Wonder is my response to both: a tropicalized workspace that feels human again.",
+  ],
+  signature: "Dima Akram",
+  role: "Founder",
+};
+
 export const findUs = {
   headingLines: ["Find Us @", "250 Park Rd,", "Colombo 05"],
   script: "Good coffee. Better ideas.",
   support: "Drop by, take a tour, or just come work for the day — we're easy to find and easier to settle into.",
   address: "250 Park Rd, Colombo 00500",
-  hours: "9am–7pm, Mon–Sat",
+  hours: "8:30am–6:30pm, Mon–Sat",
   email: "hello@wonder.lk",
   phone: "+94 11 2 500 286",
   cta: "Get Directions",
@@ -216,10 +243,12 @@ export const booking = {
   seatTypeHintEmpty: "Choose a seat type first",
   packageLabel: "Package",
   packagePlaceholder: "Choose a package",
-  // Open 9am–7pm (CLOSING_HOUR in lib/booking-rules.ts); the last hourly start is 6 PM.
+  // Open 8:30am–6:30pm (CLOSING_MINUTES in lib/booking-rules.ts): starts every half hour,
+  // the last one an hour before closing.
   hourlyStartTimes: [
-    "9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "1:00 PM",
-    "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM", "6:00 PM",
+    "8:30 AM", "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM",
+    "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM", "3:00 PM",
+    "3:30 PM", "4:00 PM", "4:30 PM", "5:00 PM", "5:30 PM",
   ],
   addAnotherLabel: "Add Another Booking",
   summaryTitle: "Your booking",
@@ -255,5 +284,104 @@ export const booking = {
     priceChanged: "Prices have changed since you opened this page. Nothing was booked — please refresh and try again.",
     rateLimited: "Too many booking attempts — please try again in a minute.",
     unreachable: "We couldn't reach the booking system. Nothing was booked — please try again.",
+  },
+};
+
+// Private hire page (/host). Copy from the client's "private hire tab" document.
+export const host = {
+  eyebrow: "Private Hire",
+  heading: "Host in Wonder",
+  intro: "A refreshing, grounded venue in the heart of Colombo 5. Plants, natural light and a cosy atmosphere for your next event.",
+  subIntro: "Wonder lends itself to small, intimate gatherings: workshops, launches, talks and celebrations, each one hosted personally.",
+  priceNote: "Whole-venue hire from LKR 20,000 per hour",
+  ctaEnquire: "Send an Enquiry",
+  // Placeholder until the client's event photos arrive.
+  image: "/images/findus-large.jpg",
+  eventTypesHeading: "Made for gatherings",
+  eventTypes: [
+    { icon: "presentation", label: "Workshops and masterclasses" },
+    { icon: "sparkles", label: "Launches and brand activations" },
+    { icon: "users", label: "Team offsites and strategy days" },
+    { icon: "mic", label: "Talks, panels and community evenings" },
+    { icon: "camera", label: "Photo and film shoots" },
+    { icon: "party", label: "Private celebrations" },
+  ],
+  space: {
+    heading: "The space",
+    body: "1,450 sq ft of versatile air conditioned space. Our furniture moves to suit your event, whether that's rows for a talk, tables for a workshop or an open floor for mingling.",
+    stats: [
+      { value: "1,450", label: "sq ft" },
+      { value: "24", label: "seated" },
+      { value: "35", label: "standing" },
+    ],
+  },
+  rates: {
+    heading: "Rates and booking",
+    body: "Whole-venue hire starts from LKR 20,000 per hour. Coffee, snacks and extras are quoted separately for each event.",
+    workshops:
+      "Workshops and masterclasses are priced to suit your class. We can agree a flat fee or a percentage of ticket sales. Tell us your ticket price, expected numbers and budget, and we'll work out what's fair together.",
+    when: "Any day of the week, with at least two weeks' notice.",
+  },
+  steps: {
+    heading: "How it works",
+    items: [
+      "Send us your date, guest numbers and an idea of the event.",
+      "We get back to you with availability and a tailored quote.",
+      "Come and see the space if you'd like, then confirm with a 50% deposit through our secure online payment.",
+    ],
+  },
+  gallery: {
+    eyebrow: "Past Events",
+    heading: "Hosted at Wonder",
+    // Placeholders until the client's event photos arrive.
+    images: [
+      "/images/conversation-room/conversation-room-1.jpg",
+      "/images/whyus-slide-2.jpg",
+      "/images/board-room/board-room-1.jpg",
+      "/images/whyus-slide-4.jpg",
+      "/images/hot-desks/hot-desks-6.jpg",
+      "/images/whyus-slide-5.jpg",
+    ],
+  },
+  faq: {
+    heading: "FAQ",
+    items: [
+      {
+        q: "How many guests can you host?",
+        a: "Up to 24 seated in our main communal space (the boardroom and conversation room are also available on request, free of charge) or around 35 standing.",
+      },
+      {
+        q: "Can we bring our own catering?",
+        a: "We serve coffee, drinks and snacks from our bar. For more food, you're welcome to bring your own caterer.",
+      },
+      {
+        q: "Can we decorate or bring our own branding?",
+        a: "Yes. Banners, product displays and styling are welcome as long as nothing damages the plants, walls or floor. Tell us your plans when you enquire.",
+      },
+      {
+        q: "Is there a screen for presentations?",
+        a: "Yes. The boardroom has an interactive touchscreen for slides, video calls and whiteboarding. Additional screens, projectors and other equipment can be rented at a separate fee.",
+      },
+      { q: "Is there parking?", a: "Yes, in our building's car park and on the roadside." },
+      { q: "Can guests smoke?", a: "Wonder is smoke-free. Guests can smoke downstairs outside the building." },
+      {
+        q: "How do we pay?",
+        a: "A 50% deposit secures your date through our online payment link. The balance is due 48 hours before your event, by card or bank transfer. We also take a refundable security deposit of 30% of the invoice, to cover any damage to the space. If you cancel in writing at least 48 hours before the event, we refund 75% of what you've paid.",
+      },
+    ],
+  },
+  form: {
+    heading: "Tell us about your event",
+    eventTypes: ["Workshop", "Launch or activation", "Team offsite", "Talk or community event", "Shoot", "Private celebration", "Other"],
+    spaceOptions: ["Whole venue", "Boardroom", "Conversation room", "Open floor only"],
+    cateringOptions: ["Yes", "No", "Not sure yet"],
+    noticeDays: 14,
+    submit: "Send Enquiry",
+    submitting: "Sending…",
+    confirmTitle: "Thank you.",
+    confirmBody: "We've received your enquiry and will be in touch soon.",
+    confirmWhatsapp: "Can't wait? Message us on WhatsApp at",
+    error: "We couldn't send your enquiry just now. Please message us on WhatsApp instead, or try again in a moment.",
+    closing: "Prefer to see it first? Call us to book a guided tour of our space, any weekday between 08:30 and 18:30.",
   },
 };

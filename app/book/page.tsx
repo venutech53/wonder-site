@@ -6,7 +6,7 @@ import { spaces } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Book Your Space — Wonder",
-  description: "Book a hot desk, solo pod, board room, or conversation room at Wonder, Colombo 05.",
+  description: "Book a hot desk, solo pod, conversation room or boardroom at Wonder, Colombo 05.",
 };
 
 export default async function BookPage({ searchParams }: PageProps<"/book">) {
