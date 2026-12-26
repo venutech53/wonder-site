@@ -93,9 +93,9 @@ export default function HostPage() {
           </div>
         </section>
 
-        {/* The space + rates */}
-        <section data-header-text="ink" style={paperTexture("#f2f0e4")} className="py-20 md:py-28">
-          <div className="mx-auto grid max-w-7xl gap-16 px-6 md:px-10 lg:grid-cols-2 lg:gap-20">
+        {/* The space + rates, with a moving strip of photos underneath */}
+        <section data-header-text="ink" style={paperTexture("#f2f0e4")} className="overflow-hidden py-16 md:py-20">
+          <div className="mx-auto grid max-w-7xl gap-12 px-6 md:px-10 lg:grid-cols-2 lg:gap-20">
             <Reveal>
               <h2 className={sectionHeading}>{host.space.heading}</h2>
               <p className="mt-5 max-w-[50ch] text-base leading-relaxed text-muted">{host.space.body}</p>
@@ -125,24 +125,43 @@ export default function HostPage() {
             </Reveal>
           </div>
 
-          {/* How it works */}
-          <div className="mx-auto mt-20 max-w-7xl px-6 md:mt-28 md:px-10">
+          <div className="mt-12 md:mt-14" aria-label="Photos of Wonder">
+            <ul className="marquee-track flex w-max gap-3" style={{ "--marquee-duration": "60s" } as React.CSSProperties}>
+              {[...host.marquee, ...host.marquee].map((src, i) => (
+                <li
+                  key={`${src}-${i}`}
+                  aria-hidden={i >= host.marquee.length || undefined}
+                  className="relative h-[150px] w-[220px] shrink-0 overflow-hidden md:h-[190px] md:w-[280px]"
+                >
+                  <Image src={src} alt={i < host.marquee.length ? "Inside Wonder" : ""} fill sizes="280px" className="object-cover" />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section data-header-text="ink" className="bg-cream-2 py-20 md:py-24">
+          <div className="mx-auto max-w-7xl px-6 md:px-10">
             <Reveal>
               <h2 className={sectionHeading}>{host.steps.heading}</h2>
             </Reveal>
-            <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
-              {host.steps.items.map((step, i) => (
-                <li key={step} className="border-t border-ink/15 pt-6">
-                  <span className="font-script text-[26px] leading-none text-olive">{i + 1}</span>
-                  <p className="mt-4 text-base leading-relaxed text-ink">{step}</p>
-                </li>
-              ))}
-            </ol>
+            <Reveal delay={0.06}>
+              <ol className="mt-10 grid gap-4 md:grid-cols-3 md:gap-5">
+                {host.steps.items.map((step, i) => (
+                  <li key={step} className="flex flex-col border border-ink/10 bg-[#f8f6ee] p-7 md:p-8">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-muted">Step</span>
+                    <span className="mt-2 text-[36px] font-normal leading-none text-olive">{String(i + 1).padStart(2, "0")}</span>
+                    <p className="mt-6 text-base leading-relaxed text-ink">{step}</p>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
           </div>
         </section>
 
         {/* Past events */}
-        <section data-header-text="ink" className="bg-cream-2 py-20 md:py-28">
+        <section data-header-text="ink" style={paperTexture("#f2f0e4")} className="py-20 md:py-28">
           <div className="mx-auto max-w-7xl px-6 md:px-10">
             <Reveal>
               <Eyebrow>{host.gallery.eyebrow}</Eyebrow>
@@ -159,7 +178,7 @@ export default function HostPage() {
         </section>
 
         {/* FAQ + enquiry form */}
-        <section data-header-text="ink" style={paperTexture("#f2f0e4")} className="py-20 md:py-28">
+        <section data-header-text="ink" className="bg-cream-2 py-20 md:py-28">
           <div className="mx-auto grid max-w-7xl gap-16 px-6 md:px-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-20">
             <div>
               <h2 className={sectionHeading}>{host.faq.heading}</h2>

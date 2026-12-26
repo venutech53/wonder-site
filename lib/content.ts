@@ -43,7 +43,7 @@ export const spaces = {
       nav: "Hot Desks",
       heading: "Hot Desks",
       body: "Open-plan communal seating with four areas to choose from: the six-seater, the four-seater, the window seat and the wall desk. Settle in for as long as you need.",
-      images: ["/images/hot-desks/hot-desks-1.jpg", "/images/hot-desks/hot-desks-2.jpg", "/images/hot-desks/hot-desks-3.jpg", "/images/hot-desks/hot-desks-4.jpg", "/images/hot-desks/hot-desks-5.jpg", "/images/hot-desks/hot-desks-6.jpg"],
+      images: ["/images/hot-desks/hot-desks-1.jpg", "/images/hot-desks/hot-desks-2.jpg", "/images/hot-desks/hot-desks-3.jpg", "/images/hot-desks/hot-desks-4.jpg", "/images/hot-desks/hot-desks-5.jpg", "/images/hot-desks/hot-desks-6.jpg", "/images/hot-desks/hot-desks-7.jpg", "/images/hot-desks/hot-desks-8.jpg"],
       capacity: null, // seat count chosen per booking instead of a fixed capacity
       amenities: ["A seat for every mood", "Power at every seat", "Quiet workspace", "Communal seating"],
     },
@@ -52,7 +52,7 @@ export const spaces = {
       nav: "Solo Pods",
       heading: "Solo Pods",
       body: "An enclosed, soundproofed pod for one. Designed for calls, video meetings or an hour of uninterrupted work.",
-      images: ["/images/offer-private.jpg"],
+      images: ["/images/solo-pods/solo-pods-1.jpg", "/images/solo-pods/solo-pods-2.jpg"],
       capacity: 1, // two pods, one person each
       amenities: ["Fully enclosed", "Soundproofed for calls"],
     },
@@ -61,7 +61,7 @@ export const spaces = {
       nav: "Conversation Room",
       heading: "Conversation Room",
       body: "A private room with a sofa setting for four and a separate desk. Use it for meetings and interviews, or as a private office for the day.",
-      images: ["/images/conversation-room/conversation-room-1.jpg"],
+      images: ["/images/conversation-room/conversation-room-1.jpg", "/images/conversation-room/conversation-room-2.jpg", "/images/conversation-room/conversation-room-3.jpg"],
       capacity: 5, // sofa for 4 + desk for 1
       amenities: ["Private, with a door", "Sofa seating for 4", "Desk for 1", "Whiteboard"],
     },
@@ -70,7 +70,7 @@ export const spaces = {
       nav: "Boardroom",
       heading: "Boardroom",
       body: "A boardroom for up to 8, with an interactive smart board for video calls, presentations and brainstorming.",
-      images: ["/images/board-room/board-room-1.jpg", "/images/board-room/board-room-2.jpg"],
+      images: ["/images/board-room/board-room-1.jpg", "/images/board-room/board-room-2.jpg", "/images/offer-private.jpg"],
       capacity: 8,
       amenities: ["Interactive smart screen", "Privacy blinds", "HDMI / Bluetooth connection", "8 seats"],
     },
@@ -85,11 +85,11 @@ export const passes = {
   disclaimer: "Passes can't be booked online. Get in touch with us directly to book one.",
   cta: "Get in Touch",
   items: [
-    { name: "Pulse Pass", term: "10 hrs / week", price: 7000, body: "10 hours to use across one week, at your own pace." },
-    { name: "Drift Pass", term: "Weekly unlimited", price: 19500, body: "One week of full-time access. Includes 1 hr in the Solo Pods." },
-    { name: "Flex-12 Pass", term: "12 days / month", price: 38000, body: "12 days in a month, full-time access throughout. Includes 2 hrs in the Solo Pods." },
+    { name: "Pulse Pass", image: "/images/passes/pulse.jpg", term: "10 hrs / week", price: 7000, body: "10 hours to use across one week, at your own pace." },
+    { name: "Drift Pass", image: "/images/passes/drift.jpg", term: "Weekly unlimited", price: 19500, body: "One week of full-time access. Includes 1 hr in the Solo Pods." },
+    { name: "Flex-12 Pass", image: "/images/passes/flex-12.jpg", term: "12 days / month", price: 38000, body: "12 days in a month, full-time access throughout. Includes 2 hrs in the Solo Pods." },
     {
-      name: "Season Pass",
+      name: "Season Pass", image: "/images/passes/season.jpg",
       term: "Monthly unlimited",
       price: 55500,
       body: "One month of full-time access. Includes 4 hrs each in the Solo Pods, Conversation Room and Boardroom.",
@@ -147,7 +147,7 @@ export const hotDeskSeatTypes = [
     label: "Window Seats",
     maxSeats: 4,
     wholeTable: false,
-    images: ["/images/hot-desks/hot-desks-1.jpg", "/images/hot-desks/hot-desks-2.jpg", "/images/hot-desks/hot-desks-3.jpg"],
+    images: ["/images/hot-desks/hot-desks-9.jpg", "/images/hot-desks/hot-desks-10.jpg", "/images/hot-desks/hot-desks-1.jpg", "/images/hot-desks/hot-desks-2.jpg", "/images/hot-desks/hot-desks-3.jpg"],
   },
   // Seat count is a placeholder until confirmed by Wonder.
   { value: "wall-desk", label: "Wall Desk", maxSeats: 3, wholeTable: false, images: ["/images/hot-desks/hot-desks-5.jpg"] },
@@ -187,6 +187,8 @@ export const whyUs = {
     "/images/whyus-slide-4.jpg",
     "/images/whyus-slide-5.jpg",
     "/images/whyus-slide-6.jpg",
+    "/images/hot-desks/hot-desks-8.jpg",
+    "/images/conversation-room/conversation-room-3.jpg",
   ],
 };
 
@@ -322,6 +324,19 @@ export const host = {
       "Workshops and masterclasses are priced to suit your class. We can agree a flat fee or a percentage of ticket sales. Tell us your ticket price, expected numbers and budget, and we'll work out what's fair together.",
     when: "Any day of the week, with at least two weeks' notice.",
   },
+  // Moving strip of photos under "The space" and "Rates and booking".
+  marquee: [
+    "/images/hot-desks/hot-desks-8.jpg",
+    "/images/conversation-room/conversation-room-2.jpg",
+    "/images/whyus-slide-2.jpg",
+    "/images/solo-pods/solo-pods-1.jpg",
+    "/images/hot-desks/hot-desks-9.jpg",
+    "/images/board-room/board-room-1.jpg",
+    "/images/conversation-room/conversation-room-3.jpg",
+    "/images/hot-desks/hot-desks-10.jpg",
+    "/images/whyus-slide-5.jpg",
+    "/images/hot-desks/hot-desks-7.jpg",
+  ],
   steps: {
     heading: "How it works",
     items: [

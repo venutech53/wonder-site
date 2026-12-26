@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { MessageCircle, Mail } from "lucide-react";
 import { contact, passes } from "@/lib/content";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -21,13 +22,18 @@ export function PassesSection() {
 
         <ul className="mt-12 grid gap-px overflow-hidden border border-cream-text/15 bg-cream-text/15 sm:grid-cols-2 lg:grid-cols-4">
           {passes.items.map((pass) => (
-            <li key={pass.name} className="flex flex-col gap-4 bg-olive p-6 md:p-7">
-              <div>
-                <h3 className="text-base font-bold uppercase tracking-wide text-cream-text">{pass.name}</h3>
-                <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.12em] text-cream-text/60">{pass.term}</p>
+            <li key={pass.name} className="flex flex-col bg-olive">
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <Image src={pass.image} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
               </div>
-              <p className="text-sm leading-relaxed text-cream-text/80">{pass.body}</p>
-              <p className="mt-auto pt-2 text-xl font-bold text-cream-text">{formatLKR(pass.price)}</p>
+              <div className="flex flex-1 flex-col gap-4 p-6 md:p-7">
+                <div>
+                  <h3 className="text-base font-bold uppercase tracking-wide text-cream-text">{pass.name}</h3>
+                  <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.12em] text-cream-text/60">{pass.term}</p>
+                </div>
+                <p className="text-sm leading-relaxed text-cream-text/80">{pass.body}</p>
+                <p className="mt-auto pt-2 text-xl font-bold text-cream-text">{formatLKR(pass.price)}</p>
+              </div>
             </li>
           ))}
         </ul>
